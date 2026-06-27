@@ -1,0 +1,259 @@
+# EchoBox
+
+> A fast, keyboard-first desktop application for organizing large local music libraries into playlists.
+
+EchoBox is designed for people with thousands of local songs who want a fast, distraction-free way to organize their music.
+
+It isn't a music library manager or a streaming client.
+
+There are no cloud services, no metadata editing, and no unnecessary features.
+
+Just choose your music library, preview a song, press a key, and move on.
+
+---
+# Screenshots
+
+## Setup
+
+<img src="assets/screenshots/setup.png" width="900">
+
+## Main Window
+
+<img src="assets/screenshots/main_window.png" width="900">
+
+---
+
+## Features
+
+### Library Setup
+
+* Select a Music Library and Playlist Directory
+* Drag & Drop folder support
+* Automatic folder validation
+* Missing folder recovery
+* Detects moved directories
+* Prevents overlapping folders
+* Custom setup workflow with inline validation
+
+---
+
+### Library Scanning
+
+* Recursive music scanning
+* Automatic rescanning when the music library changes
+* Cancelable scanning with progress tracking
+* Import reports for skipped files
+* Ignores unsupported files
+
+#### Supported Formats
+
+* MP3
+* FLAC
+* WAV
+* M4A
+* AAC
+* OGG
+* OPUS
+* WMA
+
+---
+
+### Music Sorting
+
+* Single-click playlist assignment
+* Keyboard-first workflow
+* Single Mode
+* Multi Mode
+* Temporary Shift Multi Mode
+* Playlist counters
+* Undo last assignment
+* Skip current song
+
+---
+
+### Music Preview
+
+* Album artwork
+* Song metadata
+
+  * Title
+  * Artist
+  * Album
+  * Genre
+  * Duration
+
+Built-in audio player featuring:
+
+* Play / Pause
+* Seek bar
+* Rewind 10 seconds
+* Forward 10 seconds
+* Elapsed & Remaining time
+
+---
+
+### Keyboard Shortcuts
+
+| Shortcut        | Action                 |
+|-----------------|------------------------|
+| **1–9**         | Assign to playlist     |
+| **Shift + 1–9** | Temporary Multi Assign |
+| **Enter**       | Commit Multi Assign    |
+| **Esc**         | Clear Multi Selection  |
+| **0**           | Skip Song              |
+| **Ctrl + Z**    | Undo Last Assignment   |
+
+---
+
+## Workflow
+
+```text
+Choose Music Library
+        │
+        ▼
+   Scan Library
+        │
+        ▼
+   Preview Song
+        │
+        ▼
+ Assign to Playlist
+        │
+        ▼
+     Next Song
+```
+
+---
+
+## Project Structure
+
+```text
+echoBox
+│
+├── assets/
+│   ├── icons/
+│   └── themes/
+│
+├── src/
+│   ├── core/
+│   ├── database/
+│   ├── music/
+│   ├── services/
+│   ├── ui/
+│   └── utils/
+│
+├── tests/
+│
+├── config.json
+├── requirements.txt
+└── main.py
+```
+
+---
+
+## Technology
+
+* Python 3
+* PySide6 (Qt)
+* SQLite
+* Mutagen
+* Qt Multimedia
+
+---
+
+## Design Philosophy
+
+EchoBox focuses on doing one thing exceptionally well:
+
+> **Organizing large local music collections as quickly as possible.**
+
+The interface minimizes distractions and keeps your hands on the keyboard, making it easy to sort entire libraries with speed and consistency.
+
+---
+
+## Roadmap
+
+### v0.1
+
+* Initial prototype
+
+### v0.2
+
+* Song copying
+* Playlist detection
+* Progress footer
+* Undo
+* Skip
+* Album artwork
+* Metadata support
+
+### v0.3
+
+* Keyboard shortcuts
+* Multi Assign
+* Audio preview
+* Improved setup workflow
+
+### v0.4
+
+* Drag & Drop setup
+* Folder recovery
+* Automatic rescanning
+* Scan reports
+* Custom SVG icon system
+* Custom dialog system
+* Refactored architecture
+
+### v1.0 Goals
+
+* Windows executable
+* Installer
+* Playlist search
+* Favorites
+* Statistics
+* Theme support
+* Faster database operations
+* Comprehensive testing
+
+---
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/akasajal/echoBox.git
+cd echoBox
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run EchoBox:
+
+```bash
+python main.py
+```
+
+---
+
+## Contributing
+
+Contributions are welcome.
+
+If you have ideas that improve workflow, speed, or usability, feel free to open an issue or submit a pull request.
+
+---
+
+## License
+
+Released under the **MIT License**.
+
+---
+
+## Author
+
+Built with ❤️ by **Sajal**.

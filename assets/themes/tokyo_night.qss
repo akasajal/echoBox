@@ -1,0 +1,470 @@
+/* ==========================================================
+   echoBox — Tokyo Night Theme
+   ========================================================== */
+
+
+/* ==========================================================
+   Application
+   ========================================================== */
+
+QMainWindow,
+QWidget {
+    background: #1A1B26;
+    color: #C0CAF5;
+    font: 10pt "Segoe UI";
+}
+
+/* ==========================================================
+   Labels
+   ========================================================== */
+
+QLabel {
+    color: #C0CAF5;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:0.2px;
+}
+
+Header QLabel,
+QLabel#songTitle,
+QLabel#infoLabel,
+QLabel#infoValue,
+QLabel#sectionTitle,
+QLabel#playlistName {
+    background: transparent;
+}
+
+QLabel#title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+QLabel#logo {
+    font-size: 22px;
+}
+
+QLabel#songTitle {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+QLabel#sectionTitle {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+QLabel#infoLabel {
+    color: #7E88B0;
+    font-size: 9pt;
+    font-weight: 600;
+}
+
+QLabel#infoValue {
+    font-size: 10pt;
+    font-weight: 500;
+    color: #C0CAF5;
+}
+
+QLabel#albumArt {
+    background: #1A1B26;
+    border: 1px solid #414868;
+    border-radius: 12px;
+    font-size: 40px;
+}
+
+
+/* ==========================================================
+   Cards
+   ========================================================== */
+
+#card {
+    background: #24283B;
+    border: 1px solid #3D4265;
+    border-radius: 14px;
+}
+
+#workspace {
+    background: #24283B;
+    border: 1px solid #3D4265;
+    border-radius: 16px;
+}
+
+#panel {
+    background: #2A2F45;
+    border-radius: 12px;
+    border: none;
+}
+
+
+/* ==========================================================
+   Playlist Buttons
+   ========================================================== */
+
+QPushButton#playlistButton {
+    background: #24283B;
+    border: 1px solid #414868;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: left;
+    font-size: 11pt;
+    font-weight: 600;
+}
+
+QPushButton#playlistButton:hover {
+    background: #2C3250;
+    border: 1px solid #7AA2F7;
+}
+
+QPushButton#playlistButton[selected="true"],
+QPushButton#playlistButton:pressed {
+    background: #3D59A1;
+    border: 1px solid #7AA2F7;
+}
+
+QPushButton#playlistButton:pressed {
+    color: white;
+}
+
+
+/* ==========================================================
+   Playlist Badges
+   ========================================================== */
+
+QLabel#playlistCount {
+    background: #3D4265;
+    color: #C0CAF5;
+    border-radius: 8px;
+    min-width: 28px;
+    max-width: 42px;
+    min-height: 26px;
+    max-height: 26px;
+    padding: 0 6px;
+    font-size: 9pt;
+    font-weight: bold;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel#shortcutBadge {
+    background: #2A2F45;
+    color: #C0CAF5;
+    border: 1px solid #7AA2F7;
+    border-bottom: 2px solid #565F89;
+    border-radius: 6px;
+    min-width: 24px;
+    max-width: 24px;
+    min-height: 24px;
+    max-height: 24px;
+    font-size: 9pt;
+    font-weight: bold;
+    qproperty-alignment: AlignCenter;
+}
+
+
+/* ==========================================================
+   Generic Buttons
+   ========================================================== */
+
+QPushButton {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+}
+
+QPushButton:hover {
+    color: #7AA2F7;
+}
+
+
+/* ==========================================================
+   Circular Icon Buttons
+   ========================================================== */
+
+QPushButton#settingsButton,
+QPushButton#undoButton,
+QPushButton#skipButton {
+    min-width: 34px;
+    max-width: 34px;
+    min-height: 34px;
+    max-height: 34px;
+    border-radius: 17px;
+}
+
+QPushButton#settingsButton:hover,
+QPushButton#undoButton:hover,
+QPushButton#skipButton:hover {
+    background: #2F354F;
+}
+
+QPushButton#undoButton:disabled {
+    color: #565F89;
+}
+
+
+/* ==========================================================
+   Assign Button
+   ========================================================== */
+
+QPushButton#assignButton {
+    min-width: 100px;
+    min-height: 34px;
+    border-radius: 8px;
+    background: #7AA2F7;
+    color: #1A1B26;
+    font-weight: bold;
+}
+
+QPushButton#assignButton:hover {
+    background: #89B4FA;
+}
+
+
+/* ==========================================================
+   Mode Buttons
+   ========================================================== */
+
+QPushButton#modeButton {
+    min-width: 72px;
+    min-height: 34px;
+    border-radius: 8px;
+    background: #24283B;
+    border: 1px solid #414868;
+    font-size: 9pt;
+}
+
+QPushButton#modeButton:hover {
+    border: 1px solid #7AA2F7;
+}
+
+QPushButton#modeButton:checked {
+    background: #7AA2F7;
+    color: #1A1B26;
+    border: 1px solid #7AA2F7;
+    font-weight: bold;
+}
+
+
+/* ==========================================================
+   Progress Bar
+   ========================================================== */
+
+QLabel#progressCounter {
+    background: transparent;
+    color: #A9B1D6;
+    font-size: 10pt;
+    padding-left: 2px;
+}
+
+QProgressBar {
+    background: #313857;
+    border: none;
+    border-radius: 7px;
+    padding: 1px;
+    min-height: 12px;
+}
+
+QProgressBar::chunk {
+    background: #7AA2F7;
+    border-radius: 7px;
+}
+
+/* ==========================================================
+   Player Bar
+   ========================================================== */
+
+#playerBar {
+    background: transparent;
+    border: 1px solid #414868;
+    border-radius: 12px;
+}
+
+/* Secondary buttons: −10s and +10s */
+
+QPushButton#playerBtn {
+    background: #1E2235;
+    border: 1px solid #414868;
+    border-radius: 6px;
+    color: #7E88B0;
+    font-size: 9pt;
+    font-weight: 600;
+    min-width: 52px;
+    max-width: 52px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0;
+}
+
+QPushButton#playerBtn:hover {
+    background: #2F354F;
+    border-color: #7AA2F7;
+    color: #C0CAF5;
+}
+
+QPushButton#playerBtn:pressed {
+    background: #3D4A6E;
+    color: #ffffff;
+}
+
+/* Primary play/pause button */
+QPushButton#playerPlayBtn {
+    background: #7AA2F7;
+    border: none;
+    border-radius: 6px;
+    color: #1A1B26;
+    font-size: 9pt;
+    font-weight: 700;
+    min-width: 90px;
+    max-width: 90px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0;
+}
+
+QPushButton#playerPlayBtn:hover {
+    background: #89B4FA;
+}
+
+QPushButton#playerPlayBtn:pressed {
+    background: #5D88E8;
+}
+
+/* Time labels */
+QLabel#playerTime {
+    background: transparent;
+    color: #565F89;
+    font-size: 8pt;
+}
+
+/* Seek slider */
+QSlider#playerSlider {
+    min-height: 20px;
+    max-height: 20px;
+    background: transparent;
+}
+
+QSlider#playerSlider::groove:horizontal {
+    background: #2A2F45;
+    border: 1px solid #3D4265;
+    border-radius: 4px;
+    height: 6px;
+    margin: 0;
+}
+
+QSlider#playerSlider::sub-page:horizontal {
+    background: #7AA2F7;
+    border-radius: 4px;
+    height: 6px;
+}
+
+QSlider#playerSlider::add-page:horizontal {
+    background: #313857;
+    border-radius: 4px;
+    height: 6px;
+}
+
+QSlider#playerSlider::handle:horizontal {
+    background: #C0CAF5;
+    border: 2px solid #7AA2F7;
+    border-radius: 8px;
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+}
+
+QSlider#playerSlider::handle:horizontal:hover {
+    background: #7AA2F7;
+    border-color: #89B4FA;
+}
+
+/* DIVIDER */
+
+QLabel#dividerLabel {
+    color: #A9B1D6;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel#andBadge {
+    background: #2A2E45;
+    border: 1px solid #414868;
+    border-radius: 18px;
+
+    color: #C0CAF5;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Buttons */
+
+QPushButton#primaryButton {
+    background: #7AA2F7;
+    color: #1A1B26;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-weight: 600;
+    padding-left: 14px;
+    padding-right: 14px;
+    spacing: 10px;
+}
+
+QPushButton#primaryButton:hover {
+    background: #89B4FA;
+}
+
+QPushButton#primaryButton:pressed {
+    background: #6A9AE8;
+}
+
+QPushButton#successButton {
+    background: #9ECE6A;
+    color: #1A1B26;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+
+QPushButton#successButton:hover {
+    background: #A7D97A;
+}
+
+QPushButton#successButton:pressed {
+    background: #89BC59;
+}
+
+QPushButton#successButton:disabled {
+    background: #3B4261;
+    color: #7A809C;
+    border: none;
+}
+
+QPushButton#secondaryButton {
+    background: transparent;
+    color: #C0CAF5;
+    border: 1px solid #565F89;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-weight: 500;
+}
+
+QPushButton#secondaryButton:hover {
+    background: rgba(122,162,247,0.10);
+    border: 1px solid #7AA2F7;
+}
+
+QPushButton#secondaryButton:pressed {
+    background: rgba(122,162,247,0.18);
+}
+
+QPushButton#successButton{
+    padding:8px 18px;
+    spacing: 8px;
+}
+
+
+QLabel#validationLabel {
+    color: #F7768E;
+    font-size: 12px;
+    font-weight: 500;
+}
