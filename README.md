@@ -34,6 +34,7 @@ Just choose your music library, preview a song, press a key, and move on.
 * Detects moved directories
 * Prevents overlapping folders
 * Custom setup workflow with inline validation
+* Theme system with interchangeable color palettes
 
 ---
 
@@ -133,6 +134,8 @@ echoBox
 ├── assets/
 │   ├── icons/
 │   └── themes/
+│       ├── template.qss 
+│       └── *.json
 │
 ├── src/
 │   ├── core/
@@ -168,6 +171,7 @@ EchoBox focuses on doing one thing exceptionally well:
 > **Organizing large local music collections as quickly as possible.**
 
 The interface minimizes distractions and keeps your hands on the keyboard, making it easy to sort entire libraries with speed and consistency.
+The application is also designed around a reusable, template-driven theme system, allowing new visual themes to be created without modifying the UI layout.
 
 ---
 
@@ -204,6 +208,10 @@ The interface minimizes distractions and keeps your hands on the keyboard, makin
 * Custom dialog system
 * Refactored architecture
 
+
+### v0.5
+* Theme Support
+
 ### v1.0 Goals
 
 * Windows executable
@@ -211,7 +219,6 @@ The interface minimizes distractions and keeps your hands on the keyboard, makin
 * Playlist search
 * Favorites
 * Statistics
-* Theme support
 * Faster database operations
 * Comprehensive testing
 
