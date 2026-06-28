@@ -8,14 +8,16 @@ os.environ["QT_LOGGING_RULES"] = (
 
 from PySide6.QtWidgets import QApplication
 
-
+from src.utils.theme_loader import load_theme
 from src.ui.setup_window import SetupWindow
+from src.core.settings import load_config
+
 
 def run():
     app = QApplication(sys.argv)
+    config = load_config()
 
-    with open("assets/themes/tokyo_night.qss") as stylesheet:
-        app.setStyleSheet(stylesheet.read())
+    app.setStyleSheet(load_theme(config["theme"]))
 
 
     window = SetupWindow()

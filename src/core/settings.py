@@ -8,7 +8,7 @@ DEFAULT_CONFIG = {
     "music_directory": "",
     "playlist_directory": "",
     "last_scanned_directory": "",
-    "theme": "dark",
+    "theme": "tokyo_night",
     
     "shortcuts":{
         "1": "",
