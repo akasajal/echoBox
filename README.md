@@ -13,13 +13,16 @@ Just choose your music library, preview a song, press a key, and move on.
 ---
 # Screenshots
 
-## Setup
-
-<img src="assets/screenshots/setup.png" width="900">
-
-## Main Window
-
-<img src="assets/screenshots/main_window.png" width="900">
+<table>
+<tr>
+<td align="center"><b>Setup</b></td>
+<td align="center"><b>Main Window</b></td>
+</tr>
+<tr>
+<td><img src="assets/screenshots/setup.png" width="450"></td>
+<td><img src="assets/screenshots/main_window.png" width="450"></td>
+</tr>
+</table>
 
 ---
 
@@ -211,6 +214,8 @@ The application is also designed around a reusable, template-driven theme system
 
 ### v0.5
 * Theme Support
+* Grouped Dark / Light theme selector with smooth animated dropdown sections
+* New Cherry Blossom light theme
 
 ### v1.0 Goals
 
