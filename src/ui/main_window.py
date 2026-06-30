@@ -28,6 +28,7 @@ from src.services.shortcut_service import ShortcutService
 from src.services.playlist_service import copy_song_to_playlist
 from src.services.undo_service import UndoService
 from src.services.skip_service import SkipService
+from src.ui.widgets.settings_dialog import SettingsDialog
 
 
 class MainWindow(QMainWindow):
@@ -71,6 +72,10 @@ class MainWindow(QMainWindow):
 
         self.header.assign_clicked.connect(
             self.commit_multi_assignment
+        )
+
+        self.header.settings_clicked.connect(
+            self.open_settings
         )
 
         self.build_ui()
@@ -127,6 +132,11 @@ class MainWindow(QMainWindow):
         total = get_total_songs()
 
         self.footer.update_progress(processed, total)
+
+    def open_settings(self):
+
+        dialog = SettingsDialog(self)
+        dialog.exec()
 
     def assign_current_song(self, playlist):
 

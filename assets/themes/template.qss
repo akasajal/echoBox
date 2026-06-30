@@ -97,6 +97,44 @@ QLabel#albumArt {
 
 
 /* ==========================================================
+   Theme Group (collapsible dark/light dropdown)
+   ========================================================== */
+
+QPushButton#themeGroupHeader {
+    background: {{SURFACE}};
+    border: 1px solid {{BORDER_SUBTLE}};
+    border-radius: 12px;
+    padding: 0px;
+    text-align: left;
+}
+
+QPushButton#themeGroupHeader:hover {
+    background: {{SURFACE_HOVER}};
+    border: 1px solid {{BORDER_LIGHT}};
+}
+
+QPushButton#themeGroupHeader[expanded="true"] {
+    background: {{SURFACE_HOVER}};
+    border: 1px solid {{PRIMARY}};
+}
+
+QLabel#themeGroupTitle {
+    background: transparent;
+    font-size: 12pt;
+    font-weight: 700;
+    color: {{TEXT_PRIMARY}};
+}
+
+QLabel#themeGroupArrow {
+    background: transparent;
+}
+
+QWidget#themeGroupBody {
+    background: transparent;
+}
+
+
+/* ==========================================================
    Playlist Buttons
    ========================================================== */
 

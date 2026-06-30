@@ -22,6 +22,8 @@ class Header(QWidget):
 
     assign_clicked = Signal()
 
+    settings_clicked = Signal()
+
     def __init__(self):
         super().__init__()
 
@@ -98,6 +100,10 @@ class Header(QWidget):
         )
         self.settings.setIconSize(QSize(18, 18))
         self.settings.setObjectName("settingsButton")
+
+        self.settings.clicked.connect(
+            self.settings_clicked.emit
+        )
 
         self.skip.clicked.connect(
             self.skip_clicked.emit
