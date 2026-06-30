@@ -5,7 +5,16 @@ THEMES_DIR = Path("assets/themes")
 
 # Themes that use a light color palette.
 # Every other theme is treated as "dark".
-LIGHT_THEMES = {"cherry_blossom"}
+LIGHT_THEMES = {
+    "cherry_blossom"
+}
+
+DARK_THEMES = {
+    "dracula",
+    "gruvbox",
+    "nord",
+    "tokyo_night"
+}
 
 def load_theme(theme_name: str) -> str:
     template_path = THEMES_DIR / "template.qss"
@@ -54,7 +63,7 @@ def themes_by_group() -> dict[str, list[str]]:
     themes = list_themes()
 
     return {
-        "dark": [t for t in themes if t not in LIGHT_THEMES],
+        "dark": [t for t in themes if t in DARK_THEMES],
         "light": [t for t in themes if t in LIGHT_THEMES],
     }
 

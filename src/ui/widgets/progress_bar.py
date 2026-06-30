@@ -1,11 +1,15 @@
 from PySide6.QtCore import (
     Qt,
+    QEvent,
     Property,
     QPropertyAnimation,
     QEasingCurve
 )
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QWidget
+
+from src.core.settings import load_config
+from src.utils.theme_loader import theme_palette
 
 
 class ProgressBar(QWidget):
@@ -19,6 +23,8 @@ class ProgressBar(QWidget):
         self._display_value = 0         #what's painted
 
         self.setFixedHeight(16)
+
+        self._load_theme_colors()
 
         self.animation = QPropertyAnimation(
             self,
@@ -96,6 +102,42 @@ class ProgressBar(QWidget):
     def textVisible(self):
         return False
 
+    def _load_theme_colors(self):
+        """
+        Pulls the current theme's palette so the progress bar
+        always matches the active theme instead of being
+        hardcoded to one color scheme.
+        """
+
+        try:
+            config = load_config()
+            palette = theme_palette(
+                config.get("theme", "tokyo_night")
+            )
+        except Exception:
+            palette = {}
+
+        self._background_color = QColor(
+            palette.get("PROGRESS_BACKGROUND", "#313857")
+        )
+        self._fill_color = QColor(
+            palette.get("PRIMARY", "#7AA2F7")
+        )
+
+    def changeEvent(self, event):
+        """
+        The app applies new themes via QApplication.setStyleSheet(),
+        which doesn't affect custom-painted widgets automatically.
+        Catching the resulting StyleChange event lets the bar
+        re-read the active palette and repaint itself.
+        """
+
+        if event.type() == QEvent.Type.StyleChange:
+            self._load_theme_colors()
+            self.update()
+
+        super().changeEvent(event)
+
 
 
     def paintEvent(self, event):
@@ -108,7 +150,7 @@ class ProgressBar(QWidget):
         # ---------- Background ----------
 
         painter.setPen(Qt.NoPen)
-        painter.setBrush(QColor("#313857"))
+        painter.setBrush(self._background_color)
 
         painter.drawRoundedRect(
             self.rect(),
@@ -135,7 +177,7 @@ class ProgressBar(QWidget):
         # Always keep rounded ends visible
         width = max(width, int(radius * 2))
 
-        painter.setBrush(QColor("#7AA2F7"))
+        painter.setBrush(self._fill_color)
 
         painter.drawRoundedRect(
             0,
