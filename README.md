@@ -155,6 +155,7 @@ echoBox
 ├── tests/
 │
 ├── config.json
+├── LICENSE
 ├── requirements.txt
 └── main.py
 ```
@@ -258,15 +259,17 @@ python main.py
 
 ## Contributing
 
-Contributions are welcome.
+Feedback and issue reports are welcome.
 
-If you have ideas that improve workflow, speed, or usability, feel free to open an issue or submit a pull request.
+Because EchoBox is planned as a commercial application, code contributions may require explicit written permission or a separate contributor agreement before they can be accepted.
 
 ---
 
 ## License
 
-Released under the **MIT License**.
+EchoBox is proprietary software.
+
+See [LICENSE](LICENSE) for full terms.
 
 ---
 
