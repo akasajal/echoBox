@@ -14,6 +14,7 @@ from PySide6.QtGui import QShortcut, QKeySequence
 from src.utils.icons import pixmap
 from src.utils.theme_loader import (
     load_theme,
+    normalize_theme_name,
     theme_palette,
     themes_by_group,
 )
@@ -28,7 +29,9 @@ class SettingsDialog(QDialog):
         super().__init__(parent)
 
         self.config = load_config()
-        self.active_theme = self.config.get("theme", "tokyo_night")
+        self.active_theme = normalize_theme_name(
+            self.config.get("theme", "tokyo_night")
+        )
 
         self.setWindowTitle("Settings")
         self.setModal(True)

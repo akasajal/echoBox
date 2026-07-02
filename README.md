@@ -137,8 +137,12 @@ echoBox
 ├── assets/
 │   ├── icons/
 │   └── themes/
-│       ├── template.qss 
-│       └── *.json
+│       ├── dark/
+│       │   └── *.json
+│       ├── light/
+│       │   └── *.json
+│       └── template.qss 
+│       
 │
 ├── src/
 │   ├── core/
@@ -215,7 +219,7 @@ The application is also designed around a reusable, template-driven theme system
 ### v0.5
 * Theme Support
 * Grouped Dark / Light theme selector with smooth animated dropdown sections
-* New Cherry Blossom light theme
+* New light and dark themes
 
 ### v1.0 Goals
 

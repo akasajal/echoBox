@@ -2,23 +2,42 @@ from pathlib import Path
 import json
 
 THEMES_DIR = Path("assets/themes")
-
-# Themes that use a light color palette.
-# Every other theme is treated as "dark".
-LIGHT_THEMES = {
-    "cherry_blossom"
+THEME_GROUP_DIRS = {
+    "dark": THEMES_DIR / "dark",
+    "light": THEMES_DIR / "light",
 }
 
-DARK_THEMES = {
-    "dracula",
-    "gruvbox",
-    "nord",
-    "tokyo_night"
+LEGACY_THEME_NAMES = {
+    "dracula": "dracula_dark",
 }
+
+def normalize_theme_name(theme_name: str) -> str:
+    return LEGACY_THEME_NAMES.get(theme_name, theme_name)
+
+def themes_in_group(group: str) -> list[str]:
+    return sorted(
+        path.stem
+        for path in THEME_GROUP_DIRS[group].glob("*.json")
+    )
+
+def theme_group(theme_name: str) -> str:
+    theme_name = normalize_theme_name(theme_name)
+
+    for group, directory in THEME_GROUP_DIRS.items():
+        if (directory / f"{theme_name}.json").exists():
+            return group
+
+    raise ValueError(f"Unknown theme: {theme_name}")
+
+def theme_path(theme_name: str) -> Path:
+    theme_name = normalize_theme_name(theme_name)
+    return THEME_GROUP_DIRS[theme_group(theme_name)] / f"{theme_name}.json"
 
 def load_theme(theme_name: str) -> str:
+    theme_name = normalize_theme_name(theme_name)
+
     template_path = THEMES_DIR / "template.qss"
-    palette_path = THEMES_DIR / f"{theme_name}.json"
+    palette_path = theme_path(theme_name)
 
     template = template_path.read_text(encoding="utf-8")
 
@@ -38,8 +57,9 @@ def list_themes() -> list[str]:
     """
 
     return sorted(
-        path.stem
-        for path in THEMES_DIR.glob("*.json")
+        theme
+        for group in THEME_GROUP_DIRS
+        for theme in themes_in_group(group)
     )
 
 
@@ -49,7 +69,7 @@ def theme_palette(theme_name: str) -> dict:
     useful for rendering previews/swatches.
     """
 
-    palette_path = THEMES_DIR / f"{theme_name}.json"
+    palette_path = theme_path(theme_name)
 
     with open(palette_path, "r", encoding="utf-8") as f:
         return json.load(f)
@@ -60,11 +80,9 @@ def themes_by_group() -> dict[str, list[str]]:
     Splits available themes into "dark" and "light" groups.
     """
 
-    themes = list_themes()
-
     return {
-        "dark": [t for t in themes if t in DARK_THEMES],
-        "light": [t for t in themes if t in LIGHT_THEMES],
+        group: themes_in_group(group)
+        for group in THEME_GROUP_DIRS
     }
 
 
@@ -74,4 +92,4 @@ def theme_display_name(theme_name: str) -> str:
     into a human-readable label (e.g. "Tokyo Night").
     """
 
-    return theme_name.replace("_", " ").title()
+    return normalize_theme_name(theme_name).replace("_", " ").title()
