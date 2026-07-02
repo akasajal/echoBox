@@ -250,6 +250,7 @@ class SetupWindow(QWidget):
     def create_directory_panel(self, title, logo, line_edit, browse_button, ):
 
         frame = DropFrame()
+        frame.setObjectName("setupCard")
         frame.setMinimumSize(420, 470)
         frame.setFrameShape(QFrame.Box)
 

@@ -89,6 +89,16 @@ QLabel#albumArt {
     border-radius: 16px;
 }
 
+#setupCard {
+    background: {{CARD}};
+    border: 1px solid {{BORDER_SUBTLE}};
+    border-radius: 14px;
+}
+
+#setupCard QLabel {
+    background: transparent;
+}
+
 #panel {
     background: {{PANEL}};
     border-radius: 12px;
@@ -130,6 +140,16 @@ QLabel#themeGroupArrow {
 }
 
 QWidget#themeGroupBody {
+    background: transparent;
+}
+
+QLabel#settingsDialogIcon {
+    background: {{SURFACE}};
+    border: 1px solid {{BORDER_SUBTLE}};
+    border-radius: 22px;
+}
+
+QLabel#themeSwatch {
     background: transparent;
 }
 

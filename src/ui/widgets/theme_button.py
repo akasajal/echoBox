@@ -38,6 +38,7 @@ class ThemeButton(QPushButton):
         palette = theme_palette(theme_name)
 
         swatch = QLabel()
+        swatch.setObjectName("themeSwatch")
         swatch.setFixedSize(22, 22)
         swatch.setPixmap(
             self._swatch_pixmap(

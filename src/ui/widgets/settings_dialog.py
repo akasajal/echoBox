@@ -12,7 +12,11 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QShortcut, QKeySequence
 
 from src.utils.icons import pixmap
-from src.utils.theme_loader import load_theme, themes_by_group
+from src.utils.theme_loader import (
+    load_theme,
+    theme_palette,
+    themes_by_group,
+)
 from src.core.settings import load_config, save_config
 from src.ui.widgets.theme_button import ThemeButton
 from src.ui.widgets.theme_group import ThemeGroup
@@ -43,10 +47,10 @@ class SettingsDialog(QDialog):
         # ---------- Header ----------
 
         self.icon = QLabel()
-        self.icon.setAlignment(Qt.AlignmentFlag.AlignTop)
-        self.icon.setPixmap(
-            pixmap("settings", size=36, colored=True)
-        )
+        self.icon.setObjectName("settingsDialogIcon")
+        self.icon.setFixedSize(44, 44)
+        self.icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._set_header_icon()
 
         self.title = QLabel("Settings")
         self.title.setObjectName("dialogTitle")
@@ -174,14 +178,15 @@ class SettingsDialog(QDialog):
         if theme_name == self.active_theme:
             return
 
-        QApplication.instance().setStyleSheet(
-            load_theme(theme_name)
-        )
-
         self.config["theme"] = theme_name
         save_config(self.config)
 
         self.active_theme = theme_name
+        self._set_header_icon()
+
+        QApplication.instance().setStyleSheet(
+            load_theme(theme_name)
+        )
 
         for name, button in self.theme_buttons.items():
             button.set_active(name == theme_name)
@@ -197,3 +202,14 @@ class SettingsDialog(QDialog):
     def _theme_in_group(self, theme_name: str, group_key: str) -> bool:
         groups = themes_by_group()
         return theme_name in groups.get(group_key, [])
+
+    def _set_header_icon(self):
+        palette = theme_palette(self.active_theme)
+
+        self.icon.setPixmap(
+            pixmap(
+                "settings",
+                size=24,
+                color=palette.get("PRIMARY", "#7AA2F7"),
+            )
+        )
