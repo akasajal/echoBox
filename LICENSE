@@ -1,35 +1,40 @@
-Proprietary Software License
+EchoBox Open License
 
 Copyright (c) 2026 Sajal
 
-All rights reserved.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files, assets, and related
+materials (collectively, the "Software"), to use, view, study, run, and
+distribute unmodified copies of the Software, subject to the following
+conditions:
 
-This software, including all source code, object code, documentation, assets,
-designs, user interface elements, configuration files, and related materials
-(collectively, the "Software"), is proprietary and confidential.
+1. Attribution. The above copyright notice and this license notice shall be
+   included in all copies or substantial portions of the Software.
 
-No permission is granted to any person or organization to copy, modify, merge,
-publish, distribute, sublicense, sell, lease, host, make available, or otherwise
-use the Software, in whole or in part, without the prior written permission of
-the copyright holder.
+2. Modifications require permission. You may NOT modify, alter, adapt,
+   translate, create derivative works from, or merge the Software with other
+   software, nor may you submit, distribute, host, or publish any modified
+   version of the Software, without the prior written permission of the
+   copyright holder. This includes code contributions (e.g. pull requests)
+   intended to change the source code — these may be proposed for review,
+   but require the copyright holder's explicit written approval before any
+   change is accepted or merged.
 
-You may not reverse engineer, decompile, disassemble, or attempt to derive the
-source code, structure, design, or underlying ideas of the Software except where
-such restriction is expressly prohibited by applicable law.
+3. No reverse engineering restriction beyond modification. You may inspect
+   and study the source code freely. This license does not restrict reading
+   or learning from the Software; it restricts changing it or distributing
+   changed versions without permission.
 
-You may not remove, alter, or obscure any copyright, trademark, proprietary, or
-license notices included with the Software.
+4. No warranty. The Software is provided "as is", without warranty of any
+   kind, express or implied, including but not limited to the warranties of
+   merchantability, fitness for a particular purpose, and non-infringement.
+   In no event shall the copyright holder be liable for any claim, damages,
+   or other liability arising from or in connection with the Software or its
+   use.
 
-Any unauthorized use, reproduction, modification, distribution, or disclosure of
-the Software is strictly prohibited and may result in legal action.
+5. Trademarks. This license does not grant any rights to trademarks, service
+   marks, trade names, logos, branding, or product names associated with the
+   Software.
 
-The Software is provided "as is", without warranty of any kind, express or
-implied, including but not limited to the warranties of merchantability, fitness
-for a particular purpose, and non-infringement. In no event shall the copyright
-holder be liable for any claim, damages, or other liability arising from or in
-connection with the Software or its use.
-
-This license does not grant any rights to trademarks, service marks, trade
-names, logos, branding, or product names associated with the Software.
-
-For licensing inquiries or permission requests, contact the copyright holder.
+For permission to modify, contribute to, or distribute a modified version of
+the Software, contact the copyright holder.

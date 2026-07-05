@@ -261,13 +261,13 @@ python main.py
 
 Feedback and issue reports are welcome.
 
-Because EchoBox is planned as a commercial application, code contributions may require explicit written permission or a separate contributor agreement before they can be accepted.
+EchoBox is open — you're free to use, view, and study the code. However, code changes (pull requests, patches, or any modified/redistributed version) require explicit written permission from the maintainer before they can be accepted or published.
 
 ---
 
 ## License
 
-EchoBox is proprietary software.
+EchoBox is open software — free to use, view, and run. Modifications, contributions, and redistribution of changed code require the maintainer's written permission.
 
 See [LICENSE](LICENSE) for full terms.
 
