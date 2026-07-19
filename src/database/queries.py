@@ -128,7 +128,7 @@ def get_processed_songs():
     cursor = connection.cursor()
 
     cursor.execute("""
-        SELECT COUNT(*)
+        SELECT COUNT(DISTINCT song_id)
         FROM assignments
     """)
 
