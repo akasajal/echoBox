@@ -28,7 +28,7 @@ from src.database.queries import (
 )
 from src.music.metadata import read_metadata
 from src.music.scanner import scan_music_directory
-from src.services.library_service import validate_assignments
+from src.services.library_service import validate_assignments, restore_assignments
 from src.ui.main_window import MainWindow
 from src.ui.widgets.drop_frame import DropFrame
 from src.services.music_directory_validator import (
@@ -516,7 +516,6 @@ class SetupWindow(QWidget):
         old_music = config["music_directory"]
         new_music = self.music_path.text().strip()
 
-        old_playlist = config["playlist_directory"]
         new_playlist = self.playlist_path.text().strip()
 
         if old_music != new_music:
@@ -640,6 +639,7 @@ class SetupWindow(QWidget):
             return False
 
         if not progress.cancelled:
+            restore_assignments(config["playlist_directory"])
             config["last_scanned_directory"] = music_directory
             save_config(config)
 
