@@ -9,8 +9,10 @@ from PySide6.QtGui import (
 )
 from PySide6.QtSvg import QSvgRenderer
 
+from resource import resource_path
 
-ICON_DIR = Path("assets/icons")
+
+ICON_DIR = resource_path("assets", "icons")
 
 
 # --------------------------------------------------
@@ -33,9 +35,7 @@ def pixmap(
         *,
         colored: bool = False,
 ) -> QPixmap:
-    """
-    Loads an SVG icon and returns a tinted QPixmap.
-    """
+    # Loads an SVG icon and returns a tinted QPixmap.
 
     renderer = QSvgRenderer(str(ICON_DIR / f"{name}.svg"))
 
@@ -70,9 +70,7 @@ def icon(
         *,
         colored: bool = False,
 ) -> QIcon:
-    """
-    Loads an SVG icon and returns a tinted QIcon.
-    """
+    # Loads an SVG icon and returns a tinted QIcon.
 
     return QIcon(
         pixmap(

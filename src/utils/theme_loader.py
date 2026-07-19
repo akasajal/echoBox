@@ -1,7 +1,10 @@
 from pathlib import Path
 import json
 
-THEMES_DIR = Path("assets/themes")
+from resource import resource_path
+
+
+THEMES_DIR = resource_path("assets", "themes")
 THEME_GROUP_DIRS = {
     "dark": THEMES_DIR / "dark",
     "light": THEMES_DIR / "light",
@@ -51,10 +54,7 @@ def load_theme(theme_name: str) -> str:
 
 
 def list_themes() -> list[str]:
-    """
-    Returns the names of every available theme
-    (every *.json palette in the themes directory).
-    """
+    # Returns the names of every available theme (every *.json palette in the themes directory).
 
     return sorted(
         theme
@@ -64,10 +64,7 @@ def list_themes() -> list[str]:
 
 
 def theme_palette(theme_name: str) -> dict:
-    """
-    Returns the raw color palette for a theme,
-    useful for rendering previews/swatches.
-    """
+    # Returns the raw color palette for a theme, useful for rendering previews/swatches.
 
     palette_path = theme_path(theme_name)
 
@@ -76,9 +73,6 @@ def theme_palette(theme_name: str) -> dict:
 
 
 def themes_by_group() -> dict[str, list[str]]:
-    """
-    Splits available themes into "dark" and "light" groups.
-    """
 
     return {
         group: themes_in_group(group)
@@ -87,9 +81,5 @@ def themes_by_group() -> dict[str, list[str]]:
 
 
 def theme_display_name(theme_name: str) -> str:
-    """
-    Converts a theme file name (e.g. "tokyo_night")
-    into a human-readable label (e.g. "Tokyo Night").
-    """
 
     return normalize_theme_name(theme_name).replace("_", " ").title()
